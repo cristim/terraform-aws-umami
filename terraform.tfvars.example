@@ -1,0 +1,25 @@
+# Copy this file to terraform.tfvars and fill in your values
+
+# Required
+domain            = "stats.example.com"
+letsencrypt_email = "admin@example.com"
+app_secret        = "generate-with-openssl-rand-hex-32"  # openssl rand -hex 32
+
+# Optional - SSH access
+ssh_key_name     = "your-key-name"
+allowed_ssh_cidr = "1.2.3.4/32"  # Your IP for SSH access
+
+# Optional - Customization
+tracker_script_name = "data"  # Custom script name to avoid ad blockers
+data_volume_size    = 10      # GB for PostgreSQL data
+instance_type       = "t4g.nano"
+region              = "eu-west-1"
+
+# Optional - Route 53 DNS (creates A record automatically)
+route53_zone_name = "example.com"
+
+# Optional - Monitoring (creates CloudWatch alarms + SNS email alerts)
+alert_email              = "alerts@example.com"
+cpu_threshold_percent    = 80
+memory_threshold_percent = 80
+disk_threshold_percent   = 80

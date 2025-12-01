@@ -1,0 +1,19 @@
+# Example S3 backend configuration
+# Copy this file to backend.tf and update with your S3 bucket details
+#
+# To create an S3 bucket for Terraform state:
+#   aws s3 mb s3://your-terraform-state-bucket --region us-east-1
+#   aws s3api put-bucket-versioning --bucket your-terraform-state-bucket --versioning-configuration Status=Enabled
+#
+# For local state (simpler, not recommended for teams):
+#   Simply don't create a backend.tf file - Terraform will use local state by default
+
+terraform {
+  backend "s3" {
+    bucket       = "your-terraform-state-bucket"
+    key          = "umami/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = true
+  }
+}

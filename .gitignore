@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# User-specific configuration (contains secrets)
+terraform.tfvars
+!terraform.tfvars.example
+
+# Backend configuration (user-specific S3 bucket)
+backend.tf
+!backend.tf.example
