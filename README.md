@@ -239,6 +239,14 @@ aws cloudwatch describe-alarms --alarm-name-prefix umami --region eu-west-1 \
   --query 'MetricAlarms[*].[AlarmName,StateValue]' --output table
 ```
 
+## Shameless Plug
+
+This module is brought to you by [LeanerCloud](https://leanercloud.com). We help companies reduce
+their cloud costs using a mix of services and tools such as [AutoSpotting](https://autospotting.io).
+
+If your company is operating at scale on AWS and would like to reduce your cloud costs, please get
+in touch using our [contact form](https://leanercloud.com/contact).
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) file.
